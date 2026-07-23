@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LV Beauty — Salão de Beleza | Serviços &amp; Agendamento</title>
+<meta name="description" content="LV Beauty — corte, maquilhagem, manicure e pedicure, tranças e penteados. Agende pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine-950:#220D17;
+    --wine-900:#2E1120;
+    --wine-800:#4A1830;
+    --wine-700:#652144;
+    --gold-500:#C9A15A;
+    --gold-300:#E3C888;
+    --gold-100:#F3E6C6;
+    --ivory:#F8F1E6;
+    --blush:#E8B9AE;
+    --ink:#170B10;
+    --ok-line: rgba(248,241,230,0.14);
+    --shadow: 0 20px 60px rgba(23,11,16,0.35);
+    --radius: 18px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+  button{font-family:inherit;cursor:pointer;}
+  .container{width:100%;max-width:1080px;margin:0 auto;padding:0 24px;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  /* ---------- Braid divider (signature element) ---------- */
+  .braid{
+    height:34px;
+    width:100%;
+    display:block;
+  }
+  .braid svg{width:100%;height:100%;}
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(34,13,23,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid rgba(201,161,90,0.25);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px; max-width:1080px; margin:0 auto;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    color:var(--gold-300); text-decoration:none;
+  }
+  .brand-mark{width:30px;height:30px;flex:none;}
+  .brand-name{
+    font-family:'Fraunces',serif; font-weight:600; font-size:1.15rem; color:var(--ivory);
+    letter-spacing:0.02em;
+  }
+  .brand-name small{display:block; font-family:'Manrope',sans-serif; font-weight:600; font-size:0.55rem; letter-spacing:0.28em; color:var(--gold-300); margin-top:2px;}
+  .nav-links{display:flex; gap:28px; list-style:none; margin:0; padding:0;}
+  .nav-links a{
+    color:var(--ivory); text-decoration:none; font-size:0.88rem; font-weight:600;
+    opacity:0.82; transition:opacity 0.15s ease;
+  }
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{
+    background:var(--gold-500); color:var(--wine-950); border:none; border-radius:999px;
+    padding:10px 18px; font-weight:800; font-size:0.85rem; text-decoration:none;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .nav-toggle{display:none; background:none; border:1px solid rgba(248,241,230,0.3); color:var(--ivory); border-radius:8px; padding:8px 10px;}
+  @media (max-width:820px){
+    .nav-links{display:none;}
+    .nav-toggle{display:inline-flex;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(120% 140% at 15% -10%, rgba(201,161,90,0.28), transparent 55%),
+      radial-gradient(90% 120% at 100% 0%, rgba(101,33,68,0.6), transparent 60%),
+      linear-gradient(180deg, var(--wine-950), var(--wine-900) 60%, var(--wine-800));
+    color:var(--ivory);
+    overflow:hidden;
+    padding:88px 0 0;
+  }
+  .hero-inner{
+    max-width:1080px; margin:0 auto; padding:0 24px 78px;
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:48px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    color:var(--gold-300); font-weight:700; font-size:0.72rem;
+    letter-spacing:0.24em; text-transform:uppercase; margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--gold-500);}
+  .hero h1{
+    font-size:clamp(2.5rem, 5.4vw, 4rem);
+    line-height:1.02;
+    color:var(--ivory);
+  }
+  .hero h1 em{
+    font-style:normal; color:var(--gold-300);
+  }
+  .hero p.lede{
+    margin-top:20px; font-size:1.08rem; color:rgba(248,241,230,0.82); max-width:46ch;
+  }
+  .hero-actions{display:flex; flex-wrap:wrap; gap:14px; margin-top:32px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 24px; border-radius:999px; font-weight:800; font-size:0.94rem;
+    text-decoration:none; border:1px solid transparent; transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:scale(0.98);}
+  .btn-primary{background:var(--gold-500); color:var(--wine-950);}
+  .btn-primary:hover{box-shadow:0 10px 24px rgba(201,161,90,0.35);}
+  .btn-ghost{background:transparent; color:var(--ivory); border-color:rgba(248,241,230,0.35);}
+  .btn-ghost:hover{border-color:var(--gold-300); color:var(--gold-300);}
+  .btn-dark{background:var(--wine-950); color:var(--ivory);}
+
+  .hero-card{
+    background:rgba(248,241,230,0.06);
+    border:1px solid rgba(248,241,230,0.16);
+    border-radius:24px;
+    padding:26px;
+    backdrop-filter: blur(6px);
+  }
+  .hero-card h3{color:var(--gold-300); font-size:1rem; margin-bottom:14px;}
+  .hero-stat{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:12px 0; border-bottom:1px solid rgba(248,241,230,0.14);
+  }
+  .hero-stat:last-child{border-bottom:none;}
+  .hero-stat .num{font-family:'Fraunces',serif; font-size:1.6rem; color:var(--ivory);}
+  .hero-stat .lbl{font-size:0.82rem; color:rgba(248,241,230,0.68); text-align:right;}
+
+  /* ---------- Section shell ---------- */
+  section{padding:76px 0;}
+  .section-head{max-width:640px; margin:0 auto 44px; text-align:center;}
+  .section-head .eyebrow{justify-content:center; color:var(--wine-700);}
+  .section-head .eyebrow::before{background:var(--wine-700);}
+  .section-head h2{font-size:clamp(1.9rem,3.4vw,2.6rem); color:var(--wine-950);}
+  .section-head p{margin-top:12px; color:#5b4a52; font-size:1.02rem;}
+  .light{background:var(--ivory);}
+  .dark{background:var(--wine-950); color:var(--ivory);}
+  .dark .section-head h2{color:var(--ivory);}
+  .dark .section-head p{color:rgba(248,241,230,0.72);}
+  .dark .section-head .eyebrow{color:var(--gold-300);}
+  .dark .section-head .eyebrow::before{background:var(--gold-300);}
+
+  /* ---------- Services ---------- */
+  .tabs{
+    display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:34px;
+  }
+  .tab{
+    border:1px solid rgba(74,24,48,0.22); background:#fff; color:var(--wine-900);
+    padding:10px 18px; border-radius:999px; font-weight:700; font-size:0.86rem;
+  }
+  .tab[aria-selected="true"]{
+    background:var(--wine-900); color:var(--gold-300); border-color:var(--wine-900);
+  }
+  .panel{display:none;}
+  .panel.is-active{display:block; animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+
+  .svc-grid{
+    display:grid; grid-template-columns:repeat(2, 1fr); gap:14px;
+  }
+  @media (max-width:700px){ .svc-grid{grid-template-columns:1fr;} }
+
+  .svc-card{
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    background:#fff; border:1px solid rgba(74,24,48,0.12); border-radius:14px;
+    padding:16px 18px;
+  }
+  .svc-name{font-weight:700; color:var(--wine-950); font-size:0.98rem;}
+  .svc-note{display:block; font-weight:500; font-size:0.78rem; color:#8a6f78; margin-top:2px;}
+  .svc-right{display:flex; align-items:center; gap:12px; flex:none;}
+  .svc-price{font-family:'Fraunces',serif; font-weight:600; color:var(--wine-700); font-size:1.05rem; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .svc-add{
+    background:var(--wine-950); color:var(--gold-300); border:none; border-radius:999px;
+    width:36px; height:36px; font-size:1.2rem; line-height:1; flex:none;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .svc-add:hover{background:var(--gold-500); color:var(--wine-950);}
+
+  /* ---------- Booking ---------- */
+  .booking-wrap{
+    display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start;
+  }
+  @media (max-width:820px){ .booking-wrap{grid-template-columns:1fr;} }
+  .form-card{
+    background:rgba(248,241,230,0.05); border:1px solid rgba(248,241,230,0.16);
+    border-radius:22px; padding:30px;
+  }
+  .field{margin-bottom:18px;}
+  .field label{display:block; font-size:0.8rem; font-weight:700; letter-spacing:0.03em; color:var(--gold-300); margin-bottom:7px; text-transform:uppercase;}
+  .field input, .field select, .field textarea{
+    width:100%; padding:12px 14px; border-radius:10px; border:1px solid rgba(248,241,230,0.25);
+    background:rgba(248,241,230,0.06); color:var(--ivory); font-family:inherit; font-size:0.96rem;
+  }
+  .field input::placeholder, .field textarea::placeholder{color:rgba(248,241,230,0.4);}
+  .field select{appearance:none; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9'><path d='M1 1l6 6 6-6' stroke='%23E3C888' stroke-width='2' fill='none' fill-rule='evenodd'/></svg>"); background-repeat:no-repeat; background-position:right 14px center;}
+  .field select option{color:#000;}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:520px){ .row2{grid-template-columns:1fr;} }
+  .summary{
+    margin-top:8px; padding:16px; border-radius:12px; background:rgba(201,161,90,0.1);
+    border:1px dashed rgba(201,161,90,0.4); font-size:0.9rem; color:var(--gold-100);
+    display:flex; justify-content:space-between; gap:10px;
+  }
+  .summary strong{color:var(--gold-300); font-family:'Fraunces',serif; font-size:1.1rem;}
+  .send-row{display:flex; gap:12px; margin-top:22px; flex-wrap:wrap;}
+  .helper{font-size:0.82rem; color:rgba(248,241,230,0.55); margin-top:14px;}
+
+  .steps{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:22px;}
+  .step{display:flex; gap:16px;}
+  .step-mark{
+    flex:none; width:38px; height:38px; border-radius:50%; border:1px solid var(--gold-300);
+    color:var(--gold-300); display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:600;
+  }
+  .step h4{font-family:'Fraunces',serif; font-weight:600; font-size:1.05rem; color:var(--ivory); margin:0 0 4px;}
+  .step p{margin:0; color:rgba(248,241,230,0.68); font-size:0.92rem;}
+
+  /* ---------- Payment ---------- */
+  .pay-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  @media (max-width:700px){ .pay-grid{grid-template-columns:1fr;} }
+  .pay-card{
+    background:#fff; border:1px solid rgba(74,24,48,0.12); border-radius:18px; padding:24px;
+    box-shadow:var(--shadow);
+  }
+  .pay-card .tag{
+    display:inline-block; font-size:0.72rem; font-weight:800; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--wine-700); background:rgba(101,33,68,0.08); padding:5px 10px; border-radius:999px; margin-bottom:14px;
+  }
+  .pay-card h3{color:var(--wine-950); font-size:1.2rem;}
+  .iban-row{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    margin-top:16px; padding:12px 14px; background:var(--ivory); border-radius:10px;
+    font-family:'Fraunces',serif; font-size:0.95rem; letter-spacing:0.01em; color:var(--wine-950);
+  }
+  .copy-btn{
+    flex:none; background:var(--wine-950); color:var(--gold-300); border:none; border-radius:8px;
+    padding:8px 12px; font-weight:700; font-size:0.78rem;
+  }
+  .copy-btn:hover{background:var(--gold-500); color:var(--wine-950);}
+  .pay-note{margin-top:14px; font-size:0.85rem; color:#7a6169;}
+
+  /* ---------- Contacts / footer ---------- */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:760px; margin:0 auto;}
+  @media (max-width:640px){ .contact-grid{grid-template-columns:1fr;} }
+  .contact-card{
+    background:rgba(248,241,230,0.06); border:1px solid rgba(248,241,230,0.16);
+    border-radius:16px; padding:22px; display:flex; align-items:center; gap:14px;
+  }
+  .contact-icon{
+    flex:none; width:42px; height:42px; border-radius:50%; background:var(--gold-500);
+    display:flex; align-items:center; justify-content:center; color:var(--wine-950);
+  }
+  .contact-card a{text-decoration:none; font-weight:700; color:var(--ivory); font-size:1rem;}
+  .contact-card span{display:block; font-size:0.76rem; color:rgba(248,241,230,0.55); margin-bottom:2px; text-transform:uppercase; letter-spacing:0.08em;}
+
+  footer{
+    background:var(--wine-950); color:rgba(248,241,230,0.55); text-align:center;
+    padding:28px 24px 34px; font-size:0.82rem;
+  }
+  footer strong{color:var(--gold-300);}
+
+  .toast{
+    position:fixed; left:50%; bottom:24px; transform:translate(-50%, 20px);
+    background:var(--wine-950); color:var(--gold-300); padding:12px 20px; border-radius:999px;
+    font-weight:700; font-size:0.85rem; box-shadow:var(--shadow); opacity:0; pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease; z-index:100;
+  }
+  .toast.show{opacity:1; transform:translate(-50%, 0);}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#topo" class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="#C9A15A" stroke-width="1.4"/><path d="M9 20c1.5-6 3-9 7-9s5.5 3 7 9" stroke="#E3C888" stroke-width="1.6" stroke-linecap="round"/><path d="M11 22c1.2-5 2.6-7.4 5-7.4s3.8 2.4 5 7.4" stroke="#E3C888" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/></svg>
+      <span class="brand-name">LV BEAUTY<small>Salão de Beleza</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#agendar">Agendar</a></li>
+      <li><a href="#pagamento">Pagamento</a></li>
+      <li><a href="#contactos">Contactos</a></li>
+    </ul>
+    <a class="nav-cta" href="#agendar">Agendar agora</a>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">Luanda · Angola</span>
+      <h1>Beleza que se <em>trança</em>,<br>penteia e cuida de si.</h1>
+      <p class="lede">Corte, maquilhagem, manicure e pedicure, tranças e penteados — tudo num só lugar. Escolha o serviço e agende em segundos pelo WhatsApp.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#agendar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 1 1-3.6-6.66L20 4l-1 3.8A7.96 7.96 0 0 1 20 12Z" stroke="#22120a" stroke-width="1.6"/><path d="M8.5 9.5c.3 2.6 2.4 4.7 5 5" stroke="#22120a" stroke-width="1.6" stroke-linecap="round"/></svg>
+          Agendar pelo WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#servicos">Ver tabela de preços</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>O salão em números</h3>
+      <div class="hero-stat"><span class="num">5</span><span class="lbl">categorias de serviço:<br>corte, maquilhagem, manicure &amp; pedicure, tranças, penteados</span></div>
+      <div class="hero-stat"><span class="num">50+</span><span class="lbl">serviços com preço fixo em Kwanzas</span></div>
+      <div class="hero-stat"><span class="num">2</span><span class="lbl">linhas directas para agendamento</span></div>
+    </div>
+  </div>
+  <div class="braid" aria-hidden="true">
+    <svg viewBox="0 0 400 34" preserveAspectRatio="none"><path d="M0 17 C 20 2, 40 32, 60 17 S 100 2, 120 17 S 160 32, 180 17 S 220 2, 240 17 S 280 32, 300 17 S 340 2, 360 17 S 400 32, 400 17" stroke="#C9A15A" stroke-width="1.4" fill="none" opacity="0.55"/><path d="M0 17 C 20 32, 40 2, 60 17 S 100 32, 120 17 S 160 2, 180 17 S 220 32, 240 17 S 280 2, 300 17 S 340 32, 360 17 S 400 2, 400 17" stroke="#E3C888" stroke-width="1.4" fill="none" opacity="0.85"/></svg>
+  </div>
+</header>
+
+<section class="light" id="servicos">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Tabela de preços</span>
+      <h2>Os nossos serviços</h2>
+      <p>Toque em <strong>+</strong> para adicionar um serviço ao seu agendamento. Os preços estão em Kwanzas (KZS).</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Categorias de serviço" id="tabs"></div>
+    <div id="panels"></div>
+  </div>
+</section>
+
+<div class="braid" style="background:var(--ivory)" aria-hidden="true">
+  <svg viewBox="0 0 400 34" preserveAspectRatio="none"><path d="M0 17 C 20 2, 40 32, 60 17 S 100 2, 120 17 S 160 32, 180 17 S 220 2, 240 17 S 280 32, 300 17 S 340 2, 360 17 S 400 32, 400 17" stroke="#652144" stroke-width="1.4" fill="none" opacity="0.35"/><path d="M0 17 C 20 32, 40 2, 60 17 S 100 32, 120 17 S 160 2, 180 17 S 220 32, 240 17 S 280 2, 300 17 S 340 32, 360 17 S 400 2, 400 17" stroke="#C9A15A" stroke-width="1.4" fill="none" opacity="0.6"/></svg>
+</div>
+
+<section class="dark" id="agendar">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Marcação</span>
+      <h2>Agende o seu horário</h2>
+      <p>Preencha os seus dados, escolha os serviços e envie directamente para o nosso WhatsApp — sem precisar de guardar nenhum contacto antes.</p>
+    </div>
+
+    <div class="booking-wrap">
+      <div class="form-card">
+        <div class="field">
+          <label for="f-name">O seu nome</label>
+          <input id="f-name" type="text" placeholder="Ex: Ana Kizua">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="f-date">Data pretendida</label>
+            <input id="f-date" type="date">
+          </div>
+          <div class="field">
+            <label for="f-time">Hora pretendida</label>
+            <input id="f-time" type="time">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-service">Serviço principal</label>
+          <select id="f-service"></select>
+        </div>
+        <div class="field">
+          <label for="f-notes">Observações (opcional)</label>
+          <textarea id="f-notes" rows="3" placeholder="Ex: cabelo até à cintura, referência de foto, etc."></textarea>
+        </div>
+        <div class="field">
+          <label for="f-attendant">Enviar pedido para</label>
+          <select id="f-attendant">
+            <option value="244929035045">Linha 1 — 929 035 045</option>
+            <option value="244929485281">Linha 2 — 929 485 281</option>
+          </select>
+        </div>
+
+        <div class="summary">
+          <span>Serviço &amp; preço estimado</span>
+          <strong id="f-summary-price">—</strong>
+        </div>
+
+        <div class="send-row">
+          <a class="btn btn-primary" id="send-whatsapp" href="#" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 1 1-3.6-6.66L20 4l-1 3.8A7.96 7.96 0 0 1 20 12Z" stroke="#22120a" stroke-width="1.6"/></svg>
+            Enviar agendamento
+          </a>
+          <button class="btn btn-ghost" id="clear-form" type="button">Limpar</button>
+        </div>
+        <p class="helper">Ao enviar, o WhatsApp abre com uma mensagem já preenchida — basta confirmar o envio.</p>
+      </div>
+
+      <div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-mark">1</span>
+            <div><h4>Escolha o serviço</h4><p>Na tabela de preços acima ou directamente aqui no formulário.</p></div>
+          </li>
+          <li class="step">
+            <span class="step-mark">2</span>
+            <div><h4>Indique data e hora</h4><p>Sugerimos um horário — a equipa confirma a disponibilidade com si pelo WhatsApp.</p></div>
+          </li>
+          <li class="step">
+            <span class="step-mark">3</span>
+            <div><h4>Envie e confirme</h4><p>A mensagem segue pronta para uma das nossas duas linhas. É só carregar em enviar.</p></div>
+          </li>
+          <li class="step">
+            <span class="step-mark">4</span>
+            <div><h4>Apareça no salão</h4><p>No dia marcado, é só chegar — o resto é connosco.</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="pagamento">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Formas de pagamento</span>
+      <h2>Pagamento por transferência</h2>
+      <p>Pode também pagar por transferência bancária para um dos IBAN abaixo. Envie o comprovativo pelo WhatsApp para confirmarmos a sua marcação.</p>
+    </div>
+    <div class="pay-grid">
+      <div class="pay-card">
+        <span class="tag">Titular</span>
+        <h3>Paulo Viegas</h3>
+        <div class="iban-row">
+          <span id="iban1">0006.0000.1291.2114.3013.8</span>
+          <button class="copy-btn" data-copy="0006.0000.1291.2114.3013.8">Copiar</button>
+        </div>
+      </div>
+      <div class="pay-card">
+        <span class="tag">Titular</span>
+        <h3>Luzia Sacuienga</h3>
+        <div class="iban-row">
+          <span id="iban2">0006.0000.7284.3596.3016.8</span>
+          <button class="copy-btn" data-copy="0006.0000.7284.3596.3016.8">Copiar</button>
+        </div>
+      </div>
+    </div>
+    <p class="pay-note">Confirme sempre o nome do titular antes de transferir.</p>
+  </div>
+</section>
+
+<section class="dark" id="contactos">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Fale connosco</span>
+      <h2>Contactos</h2>
+      <p>Estamos disponíveis pelas duas linhas abaixo, por chamada ou WhatsApp.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <span class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 1 1-3.6-6.66" stroke="#22120a" stroke-width="1.6"/></svg>
+        </span>
+        <div>
+          <span>Linha 1 — WhatsApp / Chamadas</span>
+          <a href="https://wa.me/244929035045" target="_blank" rel="noopener">929 035 045</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <span class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 1 1-3.6-6.66" stroke="#22120a" stroke-width="1.6"/></svg>
+        </span>
+        <div>
+          <span>Linha 2 — WhatsApp / Chamadas</span>
+          <a href="https://wa.me/244929485281" target="_blank" rel="noopener">929 485 281</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>LV BEAUTY</strong> — Salão de Beleza · Corte · Maquilhagem · Manicure &amp; Pedicure · Tranças · Penteados</p>
+  <p>Todos os preços em Kwanzas (KZS) e sujeitos a confirmação no acto da marcação.</p>
+</footer>
+
+<div class="toast" id="toast">Copiado!</div>
+
+<script>
+/* ---------------- Dados dos serviços ---------------- */
+const SERVICES = {
+  "Corte": [
+    ["Corte de Cabelo de Adulto", 1000],
+    ["Corte de Cabelo de Crianças", 500],
+    ["Careca", 1000],
+  ],
+  "Maquilhagem": [
+    ["Maquilhagem Simples", 6000],
+    ["Maquilhagem Completa", 8000],
+    ["Maquilhagem Simples para Noiva", 50000],
+    ["Maquilhagem Completa para Noiva", 65000],
+  ],
+  "Manicure & Pedicure": [
+    ["Gelinho no Pé", 1000],
+    ["Gelinho na Mão", 2000],
+    ["Gelinho na Unha Natural", 1000],
+    ["Manutenção do Gelinho", 1500],
+    ["Aplicação de Gel", 3500],
+    ["Manutenção de Gel", 2000],
+    ["Gel no Pé", 2000],
+    ["Extensão", 4500],
+    ["Olho de Gato em Gel", 4000],
+    ["Pedicure Completo", 5000],
+  ],
+  "Tranças": [
+    ["Bobe Americano", 5000],
+    ["Twist", 8000],
+    ["Twist Rústico", 8000],
+    ["Dread Lock", 8000],
+    ["Viradas Americanas", 4000],
+    ["Sanguita Fina", 8000],
+    ["Sanguita Trabalhada", 8000],
+    ["Juba", 5000],
+    ["Tranças de Crianças", "2.000 – 3.500", "faixa de preço consoante o comprimento"],
+    ["Tranças para Rapazes", "2.000 – 3.000", "faixa de preço consoante o modelo"],
+    ["Viradas Grossas", 1500],
+    ["Viradas Finas", 2000],
+    ["Escama", 4000],
+    ["Cordolete", "6.000 – 8.000", "faixa de preço consoante o comprimento"],
+    ["Xoxo Natural", "8.000 – 15.000", "faixa de preço consoante o comprimento"],
+  ],
+  "Penteados": [
+    ["Aplicação de Perucas", 9000],
+    ["Pochinho Personalizado", 5500, "com material da cliente"],
+    ["Pochinho de Gel", 3500],
+    ["Lavagem do Cabelo Simples", 1500],
+    ["Breche a Vapor com Lavagem", 4000],
+    ["Breche Simples", 2500],
+    ["Desflise", 6000],
+    ["Desflise", 5000, "com material da cliente"],
+    ["Colorir o Cabelo", "3.000 – 8.000", "faixa de preço consoante a técnica"],
+    ["Aplicação de Bainha", 5000],
+    ["Aplicação Fio por Fio", 7500],
+    ["Simulação na Peruca", 3500],
+    ["Rolo na Peruca", 3000],
+    ["Bogodinho", 3000],
+    ["Fitagem", 3500],
+    ["Dedolise", 3000],
+    ["Cachear Peruca", 3000],
+    ["Cachear Cabelo Natural", 4500],
+    ["Pochinho com Fronte", 14000],
+    ["Tratamento de Cabelo Natural — 3 Meses", 50000, "com material do salão"],
+    ["Tratamento de Cabelo Natural — 6 Meses", 75000, "com material do salão"],
+  ],
+};
+
+function formatKz(v){
+  if (typeof v === "string") return v + " Kz";
+  return v.toLocaleString("pt-PT") + " Kz";
+}
+
+/* ---------------- Render tabs + panels ---------------- */
+const tabsEl = document.getElementById("tabs");
+const panelsEl = document.getElementById("panels");
+const categories = Object.keys(SERVICES);
+
+categories.forEach((cat, i) => {
+  const tab = document.createElement("button");
+  tab.className = "tab";
+  tab.type = "button";
+  tab.role = "tab";
+  tab.setAttribute("aria-selected", i === 0 ? "true" : "false");
+  tab.textContent = cat;
+  tab.addEventListener("click", () => selectTab(i));
+  tabsEl.appendChild(tab);
+
+  const panel = document.createElement("div");
+  panel.className = "panel" + (i === 0 ? " is-active" : "");
+  panel.dataset.index = i;
+  const grid = document.createElement("div");
+  grid.className = "svc-grid";
+  SERVICES[cat].forEach(([name, price, note]) => {
+    const card = document.createElement("div");
+    card.className = "svc-card";
+    card.innerHTML = `
+      <div>
+        <span class="svc-name">${name}</span>
+        ${note ? `<span class="svc-note">${note}</span>` : ""}
+      </div>
+      <div class="svc-right">
+        <span class="svc-price">${formatKz(price)}</span>
+        <button class="svc-add" type="button" title="Adicionar ao agendamento">+</button>
+      </div>`;
+    card.querySelector(".svc-add").addEventListener("click", () => {
+      selectServiceInForm(`${cat} — ${name}`, price);
+      document.getElementById("agendar").scrollIntoView({behavior:"smooth"});
+    });
+    grid.appendChild(card);
+  });
+  panel.appendChild(grid);
+  panelsEl.appendChild(panel);
+});
+
+function selectTab(i){
+  [...tabsEl.children].forEach((t, idx) => t.setAttribute("aria-selected", idx === i ? "true" : "false"));
+  [...panelsEl.children].forEach((p, idx) => p.classList.toggle("is-active", idx === i));
+}
+
+/* ---------------- Formulário / select de serviços ---------------- */
+const selectEl = document.getElementById("f-service");
+categories.forEach(cat => {
+  const group = document.createElement("optgroup");
+  group.label = cat;
+  SERVICES[cat].forEach(([name, price]) => {
+    const opt = document.createElement("option");
+    opt.value = `${cat} — ${name}`;
+    opt.dataset.price = typeof price === "string" ? price + " Kz" : price.toLocaleString("pt-PT") + " Kz";
+    opt.textContent = `${name} — ${formatKz(price)}`;
+    group.appendChild(opt);
+  });
+  selectEl.appendChild(group);
+});
+
+const summaryPrice = document.getElementById("f-summary-price");
+function updateSummary(){
+  const opt = selectEl.selectedOptions[0];
+  summaryPrice.textContent = opt ? `${opt.value.split(" — ").slice(1).join(" — ")} · ${opt.dataset.price}` : "—";
+}
+selectEl.addEventListener("change", updateSummary);
+updateSummary();
+
+function selectServiceInForm(label, price){
+  [...selectEl.options].forEach(o => { if (o.value === label) selectEl.value = label; });
+  updateSummary();
+}
+
+/* ---------------- Envio para WhatsApp ---------------- */
+document.getElementById("send-whatsapp").addEventListener("click", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("f-name").value.trim() || "(nome não indicado)";
+  const date = document.getElementById("f-date").value || "(data a combinar)";
+  const time = document.getElementById("f-time").value || "(hora a combinar)";
+  const service = selectEl.value || "(serviço a combinar)";
+  const notes = document.getElementById("f-notes").value.trim();
+  const attendant = document.getElementById("f-attendant").value;
+
+  let msg = `Olá LV Beauty! Gostaria de agendar um horário.\n\n`;
+  msg += `Nome: ${name}\n`;
+  msg += `Serviço: ${service}\n`;
+  msg += `Data pretendida: ${date}\n`;
+  msg += `Hora pretendida: ${time}\n`;
+  if (notes) msg += `Observações: ${notes}\n`;
+
+  const url = `https://wa.me/${attendant}?text=${encodeURIComponent(msg)}`;
+  window.open(url, "_blank");
+});
+
+document.getElementById("clear-form").addEventListener("click", () => {
+  document.getElementById("f-name").value = "";
+  document.getElementById("f-date").value = "";
+  document.getElementById("f-time").value = "";
+  document.getElementById("f-notes").value = "";
+  selectEl.selectedIndex = 0;
+  updateSummary();
+});
+
+/* ---------------- Copiar IBAN ---------------- */
+const toast = document.getElementById("toast");
+document.querySelectorAll(".copy-btn").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    const text = btn.dataset.copy;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (err) {
+      const ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); document.body.removeChild(ta);
+    }
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 1600);
+  });
+});
+</script>
+</body>
+</html>
